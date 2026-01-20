@@ -7,6 +7,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
 
+import utilities.ConfigReader;
+
 public class DriverFactory {
 	
 	public static WebDriver createDriver(String browserName) 
@@ -30,7 +32,7 @@ public class DriverFactory {
 		}
 		
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(ConfigReader.getInt("ImplicitWait")));
 		
 		return driver;
 	}

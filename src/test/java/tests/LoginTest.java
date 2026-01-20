@@ -9,13 +9,15 @@ import pages.LoginPage;
 
 public class LoginTest extends BaseTest{
 	
-	LoginPage loginpage = new LoginPage();
+	LoginPage loginpage = new LoginPage(DriverManager.getDriver());
+	
 	
 	@Test()
-	public void performLogin() 
+	public void performLogin(String userName, String password) 
 	{
 		loginpage.enterUsername("Admin@gmail.com");
 		loginpage.enterPassword("password");
+		loginpage.clickLogin();
 	}
 	
 	

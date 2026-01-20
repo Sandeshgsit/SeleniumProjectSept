@@ -6,26 +6,29 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import drivers.DriverFactory;
 import drivers.DriverManager;
+import utilities.ConfigReader;
 
 public class BaseTest {
-	WebDriver driver = DriverFactory.createDriver("chrome");
 	
+	@Parameters("browserName")   //Configuration
 	@BeforeMethod
-	public void setUp()
+	public void setUp(String browser)
 	{
+		WebDriver driver = DriverFactory.createDriver(browser);
 		DriverManager.setDriver(driver);
-		
-		driver.get("https://automationexercise.com/login");
+		driver.get(ConfigReader.get("base.url"));
 	}
 	
 	
 	@AfterMethod
 	public void tearDown()
 	{
+			WebDriver driver = DriverManager.getDriver();
 			driver.quit();
 			DriverManager.unload();
 	}
