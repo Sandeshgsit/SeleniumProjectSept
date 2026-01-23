@@ -6,6 +6,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -17,7 +18,7 @@ public class BaseTest {
 	
 	@Parameters("browserName")   //Configuration
 	@BeforeMethod
-	public void setUp(String browser)
+	public void setUp( @Optional("chrome") String browser)
 	{
 		WebDriver driver = DriverFactory.createDriver(browser);
 		DriverManager.setDriver(driver);

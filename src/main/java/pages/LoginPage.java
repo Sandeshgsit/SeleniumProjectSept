@@ -64,6 +64,9 @@ public class LoginPage extends BasePage{
 	}
 	
 	
-	
+	public String getLoginTitle()
+	{
+		return driver.getTitle();
+	}
 
 }

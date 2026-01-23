@@ -3,25 +3,28 @@
 
 
 
-<suite name="Suite" >
+<suite name="Suite" parallel="tests" thread-count="4">
+
+<listeners>
+	<listener class-name="tests.TestListeners"></listener>
+</listeners>
 
 
   <test name="Tests">
   	<parameter name="browserName" value="chrome"></parameter>
   	
+  	<classes>
+  		<class name="tests.LoginTest"></class>
+  	</classes>
+  </test> 
+  
+   <test name="TestsInDifferentBrowser">
+  	<parameter name="browserName" value="safari"></parameter>
+  	<classes>
+  		<class name="tests.LoginTest"></class>
+  	</classes>
+  </test> 
+  
 
-  	<classes>
-  		<class name="tests.LoginTest"></class>
-  	</classes>
-  </test> 
-  
-  
-   <test name="Tests"  >
-   	<parameter name="browserName" value="safari"></parameter>
-   
-  	<classes>
-  		<class name="tests.LoginTest"></class>
-  	</classes>
-  </test> 
  
 </suite> <!-- Suite -->
