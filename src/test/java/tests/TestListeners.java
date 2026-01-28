@@ -1,13 +1,23 @@
 package tests;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.UUID;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
 
+import drivers.DriverManager;
 import utilities.ExtentManager;
 
 public class TestListeners implements ITestListener{
@@ -35,7 +45,34 @@ public class TestListeners implements ITestListener{
 		
 		test.get().log(Status.FAIL, result.getThrowable() );
 		
+	    WebDriver driver = DriverManager.getDriver();
+	    if (driver != null) {
+	        String base64Screenshot = takeScreenshotAsBase64(driver);
+	        test.get().fail("Screenshot of failure:",
+	        MediaEntityBuilder.createScreenCaptureFromBase64String(base64Screenshot).build());
+	    }
+	    
+//	    if(driver!=null)
+//	    {
+//	    	TakesScreenshot ts = (TakesScreenshot) driver;
+//	    	File src = ts.getScreenshotAs(OutputType.FILE);
+//	    	String path = "test-output/screenshots/" + UUID.randomUUID() + ".png";
+//	    	File dest = new File(path);
+//	    	dest.getParentFile().mkdirs();
+//	    	try {
+//				Files.copy(src.toPath(), dest.toPath());
+//			} catch (IOException e) {
+//				// TODO Auto-generated catch block
+//				e.printStackTrace();
+//			}
+//	    	test.get().addScreenCaptureFromPath(dest.getAbsolutePath());
+//	    }
+		
 	}
+	
+	 private String takeScreenshotAsBase64(WebDriver driver) {
+	        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
+	 }
 	
 	@Override
 	public void onTestSkipped(ITestResult result) {
@@ -47,5 +84,6 @@ public class TestListeners implements ITestListener{
 	{
 		   extent.flush();
 	}
+	
 	
 }

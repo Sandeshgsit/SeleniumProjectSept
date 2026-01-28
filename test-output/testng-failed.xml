@@ -4,20 +4,6 @@
   <listeners>
     <listener class-name="tests.TestListeners"/>
   </listeners>
-  <test thread-count="4" parallel="tests" name="TestsInDifferentBrowser(failed)">
-    <parameter name="browserName" value="safari"/>
-    <classes>
-      <class name="tests.LoginTest">
-        <methods>
-          <include name="testLoginWithExcel" invocation-numbers="0 1"/>
-          <include name="PerformLoginWithData" invocation-numbers="0 1"/>
-          <include name="performLogin"/>
-          <include name="tearDown"/>
-          <include name="setUp"/>
-        </methods>
-      </class> <!-- tests.LoginTest -->
-    </classes>
-  </test> <!-- TestsInDifferentBrowser(failed) -->
   <test thread-count="4" parallel="tests" name="Tests(failed)">
     <parameter name="browserName" value="chrome"/>
     <classes>

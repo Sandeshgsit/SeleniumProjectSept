@@ -89,6 +89,8 @@ public class LoginTest extends BaseTest{
 		String pageTitle = loginpage.getLoginTitle();
 		
 		Assert.assertEquals(pageTitle, "Automation Exercise");	
+		
+		
 	}
 	
 	

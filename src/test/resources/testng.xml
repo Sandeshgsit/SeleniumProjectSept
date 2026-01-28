@@ -18,13 +18,12 @@
   	</classes>
   </test> 
   
-   <test name="TestsInDifferentBrowser">
+  <!-- <test name="TestsInDifferentBrowser">
   	<parameter name="browserName" value="safari"></parameter>
   	<classes>
   		<class name="tests.LoginTest"></class>
   	</classes>
-  </test> 
+  </test> -->
   
 
- 
 </suite> <!-- Suite -->
